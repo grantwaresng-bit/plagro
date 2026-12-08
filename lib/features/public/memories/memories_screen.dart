@@ -11,6 +11,27 @@ import 'package:video_player/video_player.dart';
 import 'package:web/web.dart' as web;
 import '../../../core/theme/app_theme.dart';
 
+List<String> _extractPhotoUrls(Map<String, dynamic> memory) {
+  final rawList = memory['media_urls'];
+  final urls = <String>[];
+
+  if (rawList is List) {
+    for (final item in rawList) {
+      final url = (item ?? '').toString().trim();
+      if (url.isNotEmpty && !urls.contains(url)) {
+        urls.add(url);
+      }
+    }
+  }
+
+  final fallback = (memory['media_url'] ?? '').toString().trim();
+  if (urls.isEmpty && fallback.isNotEmpty) {
+    urls.add(fallback);
+  }
+
+  return urls;
+}
+
 class MemoriesScreen extends StatefulWidget {
   const MemoriesScreen({super.key});
 
@@ -418,7 +439,10 @@ class _MemoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isVideo = (memory['media_type'] ?? 'photo') == 'video';
-    final mediaUrl = (memory['media_url'] ?? '').toString();
+    final photoUrls = isVideo ? const <String>[] : _extractPhotoUrls(memory);
+    final mediaUrl = photoUrls.isNotEmpty
+        ? photoUrls.first
+        : (memory['media_url'] ?? '').toString();
     final thumbUrl = (memory['thumbnail_url'] ?? '').toString();
     final previewUrl = isVideo && thumbUrl.isNotEmpty ? thumbUrl : mediaUrl;
 
@@ -491,28 +515,68 @@ class _MemoryCard extends StatelessWidget {
                   Positioned(
                     top: 12,
                     left: 12,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color:
-                        PlagroColors.midnightNavy.withValues(alpha: 0.88),
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(
-                          color: PlagroColors.royalGold.withValues(alpha: 0.6),
+                    child: Wrap(
+                      spacing: 6,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: PlagroColors.midnightNavy
+                                .withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(
+                              color:
+                              PlagroColors.royalGold.withValues(alpha: 0.6),
+                            ),
+                          ),
+                          child: Text(
+                            isVideo ? 'VIDEO' : 'PHOTO',
+                            style: const TextStyle(
+                              color: PlagroColors.royalGold,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        isVideo ? 'VIDEO' : 'PHOTO',
-                        style: const TextStyle(
-                          color: PlagroColors.royalGold,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.1,
-                        ),
-                      ),
+                        if (!isVideo && photoUrls.length > 1)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: PlagroColors.midnightNavy
+                                  .withValues(alpha: 0.88),
+                              borderRadius: BorderRadius.circular(4),
+                              border: Border.all(
+                                color: Colors.white24,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.collections_outlined,
+                                  size: 12,
+                                  color: Colors.white,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${photoUrls.length}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ],
@@ -579,28 +643,83 @@ class _MemoryCard extends StatelessWidget {
 }
 
 // =============================================================================
-// PHOTO LIGHTBOX DIALOG (PINCH/SCROLL ZOOM + CAPTION)
+// PHOTO LIGHTBOX DIALOG (MULTI-PHOTO GALLERY + PINCH/SCROLL ZOOM + CAPTION)
 // =============================================================================
-class _PhotoLightboxDialog extends StatelessWidget {
+class _PhotoLightboxDialog extends StatefulWidget {
   final Map<String, dynamic> memory;
 
   const _PhotoLightboxDialog({required this.memory});
 
   @override
+  State<_PhotoLightboxDialog> createState() => _PhotoLightboxDialogState();
+}
+
+class _PhotoLightboxDialogState extends State<_PhotoLightboxDialog> {
+  late final List<String> _photoUrls;
+  late final PageController _pageController;
+  int _currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _photoUrls = _extractPhotoUrls(widget.memory);
+    _pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _goToPage(int index) {
+    if (index < 0 || index >= _photoUrls.length) return;
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final imageUrl = (memory['media_url'] ?? '').toString();
+    final hasMultiple = _photoUrls.length > 1;
 
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.all(20),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 960, maxHeight: 760),
+        constraints: const BoxConstraints(maxWidth: 960, maxHeight: 780),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                if (hasMultiple)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: PlagroColors.midnightNavy.withValues(alpha: 0.85),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: PlagroColors.royalGold.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    child: Text(
+                      'Photo ${_currentIndex + 1} of ${_photoUrls.length}',
+                      style: const TextStyle(
+                        color: PlagroColors.royalGold,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  )
+                else
+                  const SizedBox.shrink(),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close, color: Colors.white, size: 28),
@@ -608,32 +727,112 @@ class _PhotoLightboxDialog extends StatelessWidget {
               ],
             ),
             Flexible(
-              child: InteractiveViewer(
-                minScale: 0.8,
-                maxScale: 4.0,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: CachedNetworkImage(
-                    imageUrl: imageUrl,
-                    fit: BoxFit.contain,
-                    placeholder: (_, __) => const Center(
-                      child: CircularProgressIndicator(
-                        color: PlagroColors.royalGold,
-                      ),
-                    ),
-                    errorWidget: (_, __, ___) => const Center(
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    height: 540,
+                    child: _photoUrls.isEmpty
+                        ? const Center(
                       child: Text(
-                        'Unable to load image.',
+                        'No photo available.',
                         style: TextStyle(color: Colors.white),
                       ),
+                    )
+                        : PageView.builder(
+                      controller: _pageController,
+                      itemCount: _photoUrls.length,
+                      onPageChanged: (index) {
+                        setState(() => _currentIndex = index);
+                      },
+                      itemBuilder: (_, index) {
+                        return InteractiveViewer(
+                          minScale: 0.8,
+                          maxScale: 4.0,
+                          child: Center(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: CachedNetworkImage(
+                                imageUrl: _photoUrls[index],
+                                fit: BoxFit.contain,
+                                placeholder: (_, __) => const Center(
+                                  child: CircularProgressIndicator(
+                                    color: PlagroColors.royalGold,
+                                  ),
+                                ),
+                                errorWidget: (_, __, ___) => const Center(
+                                  child: Text(
+                                    'Unable to load image.',
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
-                ),
+                  if (hasMultiple && _currentIndex > 0)
+                    Positioned(
+                      left: 8,
+                      child: CircleAvatar(
+                        backgroundColor:
+                        PlagroColors.midnightNavy.withValues(alpha: 0.82),
+                        child: IconButton(
+                          icon: const Icon(
+                            Icons.chevron_left,
+                            color: PlagroColors.royalGold,
+                          ),
+                          onPressed: () => _goToPage(_currentIndex - 1),
+                        ),
+                      ),
+                    ),
+                  if (hasMultiple && _currentIndex < _photoUrls.length - 1)
+                    Positioned(
+                      right: 8,
+                      child: CircleAvatar(
+                        backgroundColor:
+                        PlagroColors.midnightNavy.withValues(alpha: 0.82),
+                        child: IconButton(
+                          icon: const Icon(
+                            Icons.chevron_right,
+                            color: PlagroColors.royalGold,
+                          ),
+                          onPressed: () => _goToPage(_currentIndex + 1),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
+            if (hasMultiple) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 6,
+                alignment: WrapAlignment.center,
+                children: List.generate(_photoUrls.length, (index) {
+                  final active = index == _currentIndex;
+                  return GestureDetector(
+                    onTap: () => _goToPage(index),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      width: active ? 20 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: active
+                            ? PlagroColors.royalGold
+                            : Colors.white.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
+            const SizedBox(height: 14),
             Text(
-              memory['title'] ?? '',
+              widget.memory['title'] ?? '',
               textAlign: TextAlign.center,
               style: GoogleFonts.playfairDisplay(
                 color: PlagroColors.pureWhite,
@@ -643,7 +842,7 @@ class _PhotoLightboxDialog extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              memory['event_name'] ?? '',
+              widget.memory['event_name'] ?? '',
               style: const TextStyle(
                 color: PlagroColors.royalGold,
                 fontSize: 13,

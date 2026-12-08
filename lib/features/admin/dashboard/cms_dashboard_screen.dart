@@ -31,7 +31,7 @@ class _CmsDashboardScreenState extends State<CmsDashboardScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: _isSuperAdmin ? 7 : 6, vsync: this);
+    _tabController = TabController(length: _isSuperAdmin ? 8 : 6, vsync: this);
   }
 
   @override
@@ -84,21 +84,21 @@ class _CmsDashboardScreenState extends State<CmsDashboardScreen>
               style: GoogleFonts.cinzel(
                 color: PlagroColors.royalGold,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
+                letterSpacing: 2.5,
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 15),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
               decoration: BoxDecoration(
-                color: PlagroColors.royalGold.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(4),
+                color: PlagroColors.royalGold.withValues(alpha: 1.15),
+                borderRadius: BorderRadius.circular(5),
               ),
               child: Text(
                 '${widget.staffName} (${widget.staffRole})',
                 style: const TextStyle(
                   color: PlagroColors.royalGold,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -114,13 +114,13 @@ class _CmsDashboardScreenState extends State<CmsDashboardScreen>
               style: TextStyle(color: Colors.white70),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 13),
         ],
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
           indicatorColor: PlagroColors.royalGold,
-          indicatorWeight: 3,
+          indicatorWeight: 4,
           labelColor: PlagroColors.royalGold,
           unselectedLabelColor: Colors.white70,
           tabs: tabs,
@@ -135,7 +135,7 @@ class _CmsDashboardScreenState extends State<CmsDashboardScreen>
 }
 
 // =============================================================================
-// TAB 1: FACEBOOK LIVE & SITE SETTINGS
+// TAB 2: FACEBOOK LIVE & SITE SETTINGS
 // =============================================================================
 class _LiveAndSiteTab extends StatefulWidget {
   const _LiveAndSiteTab();
@@ -186,7 +186,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
     final row = await _supabase
         .from('site_settings')
         .select()
-        .eq('id', 1)
+        .eq('id', 2)
         .maybeSingle();
 
     if (row != null && mounted) {
@@ -225,7 +225,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
         'contact_phone': _phoneCtrl.text.trim(),
         'office_address': _addressCtrl.text.trim(),
         'updated_at': DateTime.now().toIso8601String(),
-      }).eq('id', 1);
+      }).eq('id', 2);
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -250,16 +250,16 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
     }
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
+          constraints: const BoxConstraints(maxWidth: 901),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(25),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -267,7 +267,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                         'Facebook Live Broadcast Control',
                         style: Theme.of(context).textTheme.headlineMedium,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 13),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         title: const Text(
@@ -281,7 +281,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                         value: _isLive,
                         onChanged: (v) => setState(() => _isLive = v),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 13),
                       TextField(
                         controller: _liveTitleCtrl,
                         decoration: const InputDecoration(
@@ -289,7 +289,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _fbEmbedUrlCtrl,
                         decoration: const InputDecoration(
@@ -303,10 +303,10 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 21),
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(25),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -314,7 +314,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                         'About, Contact & Social Links',
                         style: Theme.of(context).textTheme.headlineMedium,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 17),
                       TextField(
                         controller: _aboutHeadlineCtrl,
                         decoration: const InputDecoration(
@@ -322,16 +322,16 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _aboutStoryCtrl,
-                        maxLines: 4,
+                        maxLines: 5,
                         decoration: const InputDecoration(
                           labelText: 'About Us Story / Mandate',
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _fbUrlCtrl,
                         decoration: const InputDecoration(
@@ -339,7 +339,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _ytUrlCtrl,
                         decoration: const InputDecoration(
@@ -347,7 +347,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _igUrlCtrl,
                         decoration: const InputDecoration(
@@ -355,7 +355,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _emailCtrl,
                         decoration: const InputDecoration(
@@ -363,7 +363,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _phoneCtrl,
                         decoration: const InputDecoration(
@@ -371,7 +371,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 15),
                       TextField(
                         controller: _addressCtrl,
                         decoration: const InputDecoration(
@@ -379,7 +379,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
                           border: OutlineInputBorder(),
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 25),
                       ElevatedButton.icon(
                         onPressed: _saving ? null : _saveSettings,
                         icon: const Icon(Icons.save),
@@ -400,7 +400,7 @@ class _LiveAndSiteTabState extends State<_LiveAndSiteTab> {
 }
 
 // =============================================================================
-// TAB 2: UPCOMING MEETINGS CRUD
+// TAB 3: UPCOMING MEETINGS CRUD
 // =============================================================================
 class _MeetingsTab extends StatefulWidget {
   const _MeetingsTab();
@@ -442,7 +442,7 @@ class _MeetingsTabState extends State<_MeetingsTab> {
     final flyerCtrl = TextEditingController(text: existing?['flyer_url'] ?? '');
     DateTime selectedDate = existing?['event_date'] != null
         ? DateTime.tryParse(existing!['event_date']) ?? DateTime.now()
-        : DateTime.now().add(const Duration(days: 7));
+        : DateTime.now().add(const Duration(days: 8));
 
     await showDialog(
       context: context,
@@ -450,7 +450,7 @@ class _MeetingsTabState extends State<_MeetingsTab> {
         builder: (ctx, setDialogState) => AlertDialog(
           title: Text(existing == null ? 'New Meeting' : 'Edit Meeting'),
           content: SizedBox(
-            width: 520,
+            width: 521,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -462,7 +462,7 @@ class _MeetingsTabState extends State<_MeetingsTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: themeCtrl,
                     decoration: const InputDecoration(
@@ -470,7 +470,7 @@ class _MeetingsTabState extends State<_MeetingsTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: venueCtrl,
                     decoration: const InputDecoration(
@@ -478,23 +478,23 @@ class _MeetingsTabState extends State<_MeetingsTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   MediaUploadField(
                     controller: flyerCtrl,
                     label: 'Event Flyer Image',
                     folder: 'flyers',
                     category: PlagroMediaCategory.image,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: descCtrl,
-                    maxLines: 3,
+                    maxLines: 4,
                     decoration: const InputDecoration(
                       labelText: 'Description',
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Event Date'),
@@ -506,8 +506,8 @@ class _MeetingsTabState extends State<_MeetingsTab> {
                       final picked = await showDatePicker(
                         context: ctx,
                         initialDate: selectedDate,
-                        firstDate: DateTime(2024),
-                        lastDate: DateTime(2035),
+                        firstDate: DateTime(2025),
+                        lastDate: DateTime(2036),
                       );
                       if (picked != null) {
                         setDialogState(() {
@@ -572,10 +572,10 @@ class _MeetingsTabState extends State<_MeetingsTab> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 1001),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -593,16 +593,16 @@ class _MeetingsTabState extends State<_MeetingsTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 17),
               Expanded(
                 child: ListView.separated(
                   itemCount: _meetings.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => const SizedBox(height: 13),
                   itemBuilder: (_, i) {
                     final m = _meetings[i];
                     return Card(
                       child: ListTile(
-                        contentPadding: const EdgeInsets.all(16),
+                        contentPadding: const EdgeInsets.all(17),
                         title: Text(
                           m['title'] ?? '',
                           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -640,7 +640,7 @@ class _MeetingsTabState extends State<_MeetingsTab> {
 }
 
 // =============================================================================
-// TAB 3: NEWS & BLOG ARTICLES CRUD
+// TAB 4: NEWS & BLOG ARTICLES CRUD
 // =============================================================================
 class _PostsTab extends StatefulWidget {
   const _PostsTab();
@@ -694,7 +694,7 @@ class _PostsTabState extends State<_PostsTab> {
             existing == null ? 'Publish Article / News' : 'Edit Post',
           ),
           content: SizedBox(
-            width: 560,
+            width: 561,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -719,7 +719,7 @@ class _PostsTabState extends State<_PostsTab> {
                       if (v != null) setDialogState(() => postType = v);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: titleCtrl,
                     decoration: const InputDecoration(
@@ -727,7 +727,7 @@ class _PostsTabState extends State<_PostsTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: authorCtrl,
                     decoration: const InputDecoration(
@@ -735,26 +735,26 @@ class _PostsTabState extends State<_PostsTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   MediaUploadField(
                     controller: imageCtrl,
                     label: 'Cover Image',
                     folder: 'posts',
                     category: PlagroMediaCategory.image,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: summaryCtrl,
-                    maxLines: 2,
+                    maxLines: 3,
                     decoration: const InputDecoration(
                       labelText: 'Short Summary',
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: contentCtrl,
-                    maxLines: 5,
+                    maxLines: 6,
                     decoration: const InputDecoration(
                       labelText: 'Full Article Body',
                       border: OutlineInputBorder(),
@@ -773,7 +773,7 @@ class _PostsTabState extends State<_PostsTab> {
               onPressed: () async {
                 final rawTitle = titleCtrl.text.trim();
                 final slug =
-                    '${rawTitle.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-')}-${DateTime.now().millisecondsSinceEpoch}';
+                    '${rawTitle.toLowerCase().replaceAll(RegExp(r'[^a-z1-9]+'), '-')}-${DateTime.now().millisecondsSinceEpoch}';
 
                 final payload = {
                   'post_type': postType,
@@ -817,10 +817,10 @@ class _PostsTabState extends State<_PostsTab> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 1001),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -838,16 +838,16 @@ class _PostsTabState extends State<_PostsTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 17),
               Expanded(
                 child: ListView.separated(
                   itemCount: _posts.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => const SizedBox(height: 13),
                   itemBuilder: (_, i) {
                     final p = _posts[i];
                     return Card(
                       child: ListTile(
-                        contentPadding: const EdgeInsets.all(16),
+                        contentPadding: const EdgeInsets.all(17),
                         title: Text(
                           p['title'] ?? '',
                           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -885,7 +885,7 @@ class _PostsTabState extends State<_PostsTab> {
 }
 
 // =============================================================================
-// TAB 4: UNFORGETTABLE MEMORIES (PHOTOS & VIDEOS)
+// TAB 5: UNFORGETTABLE MEMORIES (PHOTOS & VIDEOS)
 // =============================================================================
 class _MemoriesTab extends StatefulWidget {
   const _MemoriesTab();
@@ -923,100 +923,218 @@ class _MemoriesTabState extends State<_MemoriesTab> {
     String mediaType = 'photo';
     final titleCtrl = TextEditingController();
     final eventCtrl = TextEditingController();
-    final urlCtrl = TextEditingController();
+    final urlCtrl = TextEditingController(); // Used for video URL/upload
     final thumbCtrl = TextEditingController();
+    final List<String> photoUrls = [];
+    bool uploadingPhotos = false;
+    bool savingMemory = false;
 
     await showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('Add Unforgettable Memory'),
-          content: SizedBox(
-            width: 540,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  DropdownButtonFormField<String>(
-                    value: mediaType,
-                    decoration: const InputDecoration(
-                      labelText: 'Media Type',
-                      border: OutlineInputBorder(),
+        builder: (ctx, setDialogState) {
+          Future<void> pickPhotos() async {
+            setDialogState(() => uploadingPhotos = true);
+            try {
+              final uploaded = await StorageUploadService.pickAndUploadMultiple(
+                folder: 'memories',
+                category: PlagroMediaCategory.image,
+              );
+              if (uploaded.isNotEmpty && ctx.mounted) {
+                setDialogState(() => photoUrls.addAll(uploaded));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('${uploaded.length} photo(s) uploaded.'),
+                  ),
+                );
+              }
+            } catch (e) {
+              if (ctx.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Photo upload failed: $e')),
+                );
+              }
+            } finally {
+              if (ctx.mounted) setDialogState(() => uploadingPhotos = false);
+            }
+          }
+
+          return AlertDialog(
+            title: const Text('Add Unforgettable Memory'),
+            content: SizedBox(
+              width: 540,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    DropdownButtonFormField<String>(
+                      value: mediaType,
+                      decoration: const InputDecoration(
+                        labelText: 'Media Type',
+                        border: OutlineInputBorder(),
+                      ),
+                      items: const [
+                        DropdownMenuItem(value: 'photo', child: Text('Photo')),
+                        DropdownMenuItem(
+                          value: 'video',
+                          child: Text('Video (MP4 or Embed URL)'),
+                        ),
+                      ],
+                      onChanged: (v) {
+                        if (v != null) setDialogState(() => mediaType = v);
+                      },
                     ),
-                    items: const [
-                      DropdownMenuItem(value: 'photo', child: Text('Photo')),
-                      DropdownMenuItem(
-                        value: 'video',
-                        child: Text('Video (MP4 or Embed URL)'),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: titleCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Caption / Title',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: eventCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Event Name',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    if (mediaType == 'photo') ...[
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          side: const BorderSide(color: PlagroColors.midnightNavy),
+                        ),
+                        onPressed: uploadingPhotos ? null : pickPhotos,
+                        icon: uploadingPhotos
+                            ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                            : const Icon(Icons.add_photo_alternate_outlined),
+                        label: Text(
+                          uploadingPhotos
+                              ? 'UPLOADING PHOTOS...'
+                              : photoUrls.isEmpty
+                              ? 'SELECT EVENT PHOTOS (MULTIPLE ALLOWED)'
+                              : 'ADD MORE PHOTOS (${photoUrls.length} SELECTED)',
+                        ),
+                      ),
+                      if (photoUrls.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: List.generate(photoUrls.length, (idx) {
+                            final url = photoUrls[idx];
+                            return Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Image.network(
+                                    url,
+                                    width: 78,
+                                    height: 78,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                Positioned(
+                                  top: -6,
+                                  right: -6,
+                                  child: InkWell(
+                                    onTap: () => setDialogState(
+                                          () => photoUrls.removeAt(idx),
+                                    ),
+                                    child: Container(
+                                      decoration: const BoxDecoration(
+                                        color: PlagroColors.liveCrimson,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      padding: const EdgeInsets.all(2),
+                                      child: const Icon(
+                                        Icons.close,
+                                        size: 14,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }),
+                        ),
+                      ],
+                    ] else ...[
+                      MediaUploadField(
+                        controller: urlCtrl,
+                        label: 'Video File (MP4/WebM) or Embed URL',
+                        folder: 'memories',
+                        category: PlagroMediaCategory.video,
+                      ),
+                      const SizedBox(height: 12),
+                      MediaUploadField(
+                        controller: thumbCtrl,
+                        label: 'Video Cover Thumbnail (Optional)',
+                        folder: 'memories/thumbnails',
+                        category: PlagroMediaCategory.image,
                       ),
                     ],
-                    onChanged: (v) {
-                      if (v != null) setDialogState(() => mediaType = v);
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: titleCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Caption / Title',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: eventCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Event Name',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  MediaUploadField(
-                    controller: urlCtrl,
-                    label: mediaType == 'video'
-                        ? 'Video File (MP4/WebM) or Embed URL'
-                        : 'Photo File (JPG/PNG/WebP)',
-                    folder: 'memories',
-                    category: mediaType == 'video'
-                        ? PlagroMediaCategory.video
-                        : PlagroMediaCategory.image,
-                  ),
-                  if (mediaType == 'video') ...[
-                    const SizedBox(height: 12),
-                    MediaUploadField(
-                      controller: thumbCtrl,
-                      label: 'Video Cover Thumbnail (Optional)',
-                      folder: 'memories/thumbnails',
-                      category: PlagroMediaCategory.image,
-                    ),
                   ],
-                ],
+                ),
               ),
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                await _supabase.from('memories').insert({
-                  'media_type': mediaType,
-                  'title': titleCtrl.text.trim(),
-                  'event_name': eventCtrl.text.trim(),
-                  'media_url': urlCtrl.text.trim(),
-                  'thumbnail_url': thumbCtrl.text.trim().isEmpty
-                      ? null
-                      : thumbCtrl.text.trim(),
-                });
-                if (ctx.mounted) Navigator.pop(ctx);
-                _fetchMemories();
-              },
-              child: const Text('Add Memory'),
-            ),
-          ],
-        ),
+            actions: [
+              TextButton(
+                onPressed: savingMemory ? null : () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
+              ElevatedButton(
+                onPressed: savingMemory || uploadingPhotos
+                    ? null
+                    : () async {
+                  if (mediaType == 'photo' && photoUrls.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Please upload at least one photo.'),
+                      ),
+                    );
+                    return;
+                  }
+
+                  setDialogState(() => savingMemory = true);
+                  try {
+                    await _supabase.from('memories').insert({
+                      'media_type': mediaType,
+                      'title': titleCtrl.text.trim(),
+                      'event_name': eventCtrl.text.trim(),
+                      'media_url': mediaType == 'photo'
+                          ? photoUrls.first
+                          : urlCtrl.text.trim(),
+                      'media_urls':
+                      mediaType == 'photo' ? photoUrls : <String>[],
+                      'thumbnail_url': mediaType == 'video' &&
+                          thumbCtrl.text.trim().isNotEmpty
+                          ? thumbCtrl.text.trim()
+                          : null,
+                    });
+                    if (ctx.mounted) Navigator.pop(ctx);
+                    _fetchMemories();
+                  } finally {
+                    if (ctx.mounted) {
+                      setDialogState(() => savingMemory = false);
+                    }
+                  }
+                },
+                child: Text(savingMemory ? 'SAVING...' : 'Add Memory'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -1031,10 +1149,10 @@ class _MemoriesTabState extends State<_MemoriesTab> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 1001),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1052,11 +1170,11 @@ class _MemoriesTabState extends State<_MemoriesTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 17),
               Expanded(
                 child: ListView.separated(
                   itemCount: _memories.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => const SizedBox(height: 13),
                   itemBuilder: (_, i) {
                     final item = _memories[i];
                     return Card(
@@ -1090,7 +1208,7 @@ class _MemoriesTabState extends State<_MemoriesTab> {
 }
 
 // =============================================================================
-// TAB 5: TESTIMONIES MANAGEMENT
+// TAB 6: TESTIMONIES MANAGEMENT
 // =============================================================================
 class _TestimoniesTab extends StatefulWidget {
   const _TestimoniesTab();
@@ -1144,23 +1262,23 @@ class _TestimoniesTabState extends State<_TestimoniesTab> {
                   controller: personCtrl,
                   decoration: const InputDecoration(labelText: 'Person Name'),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 11),
                 TextField(
                   controller: locationCtrl,
                   decoration: const InputDecoration(labelText: 'City / Country'),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 11),
                 TextField(
                   controller: titleCtrl,
                   decoration: const InputDecoration(labelText: 'Testimony Title'),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 11),
                 TextField(
                   controller: storyCtrl,
-                  maxLines: 4,
+                  maxLines: 5,
                   decoration: const InputDecoration(labelText: 'Testimony Story'),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 11),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Feature on Homepage'),
@@ -1214,10 +1332,10 @@ class _TestimoniesTabState extends State<_TestimoniesTab> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 1001),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1235,17 +1353,17 @@ class _TestimoniesTabState extends State<_TestimoniesTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 17),
               Expanded(
                 child: ListView.separated(
                   itemCount: _testimonies.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => const SizedBox(height: 13),
                   itemBuilder: (_, i) {
                     final t = _testimonies[i];
                     final published = t['is_published'] == true;
                     return Card(
                       child: ListTile(
-                        contentPadding: const EdgeInsets.all(16),
+                        contentPadding: const EdgeInsets.all(17),
                         title: Text(
                           '${t['title'] ?? ''} — ${t['person_name'] ?? ''}',
                           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -1282,7 +1400,7 @@ class _TestimoniesTabState extends State<_TestimoniesTab> {
 }
 
 // =============================================================================
-// TAB 6: CONTACT MESSAGES INBOX
+// TAB 7: CONTACT MESSAGES INBOX
 // =============================================================================
 class _MessagesTab extends StatefulWidget {
   const _MessagesTab();
@@ -1368,7 +1486,7 @@ class _MessagesTabState extends State<_MessagesTab> {
           ],
         ),
         content: SizedBox(
-          width: 540,
+          width: 541,
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1376,10 +1494,10 @@ class _MessagesTabState extends State<_MessagesTab> {
               children: [
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
                     color: PlagroColors.alabaster,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(9),
                     border: Border.all(color: PlagroColors.borderGray),
                   ),
                   child: Column(
@@ -1389,26 +1507,26 @@ class _MessagesTabState extends State<_MessagesTab> {
                         'From: ${msg['sender_name'] ?? ''}',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 5),
                       Text('Email: ${msg['email'] ?? ''}'),
                       if ((msg['phone'] ?? '').toString().isNotEmpty) ...[
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 5),
                         Text('Phone: ${msg['phone']}'),
                       ],
                       if (createdAt != null) ...[
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 5),
                         Text(
                           'Received: ${DateFormat('MMM d, yyyy • h:mm a').format(createdAt)}',
                           style: const TextStyle(
                             color: PlagroColors.mutedText,
-                            fontSize: 12.5,
+                            fontSize: 13.5,
                           ),
                         ),
                       ],
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 19),
                 Text(
                   msg['message'] ?? '',
                   style: Theme.of(context).textTheme.bodyLarge,
@@ -1423,7 +1541,7 @@ class _MessagesTabState extends State<_MessagesTab> {
               Navigator.pop(ctx);
               await _setReadStatus(msg['id'], false);
             },
-            icon: const Icon(Icons.mark_email_unread_outlined, size: 18),
+            icon: const Icon(Icons.mark_email_unread_outlined, size: 19),
             label: const Text('Mark Unread'),
           ),
           ElevatedButton(
@@ -1440,10 +1558,10 @@ class _MessagesTabState extends State<_MessagesTab> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 1001),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1456,22 +1574,22 @@ class _MessagesTabState extends State<_MessagesTab> {
                         'Contact Messages',
                         style: Theme.of(context).textTheme.headlineMedium,
                       ),
-                      if (_unreadCount > 0) ...[
-                        const SizedBox(width: 12),
+                      if (_unreadCount > 1) ...[
+                        const SizedBox(width: 13),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
+                            horizontal: 11,
+                            vertical: 5,
                           ),
                           decoration: BoxDecoration(
                             color: PlagroColors.royalGold,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(21),
                           ),
                           child: Text(
                             '$_unreadCount Unread',
                             style: const TextStyle(
                               color: PlagroColors.midnightNavy,
-                              fontSize: 12,
+                              fontSize: 13,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -1487,7 +1605,7 @@ class _MessagesTabState extends State<_MessagesTab> {
                         selectedColor: PlagroColors.royalGold,
                         onSelected: (v) => setState(() => _onlyUnread = v),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 9),
                       IconButton(
                         tooltip: 'Refresh Inbox',
                         icon: const Icon(Icons.refresh),
@@ -1497,7 +1615,7 @@ class _MessagesTabState extends State<_MessagesTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 17),
               Expanded(
                 child: _visibleMessages.isEmpty
                     ? Card(
@@ -1511,7 +1629,7 @@ class _MessagesTabState extends State<_MessagesTab> {
                 )
                     : ListView.separated(
                   itemCount: _visibleMessages.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => const SizedBox(height: 13),
                   itemBuilder: (_, i) {
                     final msg = _visibleMessages[i];
                     final isRead = msg['is_read'] == true;
@@ -1524,7 +1642,7 @@ class _MessagesTabState extends State<_MessagesTab> {
                           ? PlagroColors.pureWhite
                           : PlagroColors.softGoldTint,
                       child: ListTile(
-                        contentPadding: const EdgeInsets.all(16),
+                        contentPadding: const EdgeInsets.all(17),
                         onTap: () => _openMessageDialog(msg),
                         leading: CircleAvatar(
                           backgroundColor: isRead
@@ -1537,7 +1655,7 @@ class _MessagesTabState extends State<_MessagesTab> {
                             color: isRead
                                 ? PlagroColors.mutedText
                                 : PlagroColors.royalGold,
-                            size: 20,
+                            size: 21,
                           ),
                         ),
                         title: Row(
@@ -1545,7 +1663,7 @@ class _MessagesTabState extends State<_MessagesTab> {
                             Expanded(
                               child: Text(
                                 '${msg['subject'] ?? 'No Subject'} — ${msg['sender_name'] ?? ''}',
-                                maxLines: 1,
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontWeight: isRead
@@ -1558,17 +1676,17 @@ class _MessagesTabState extends State<_MessagesTab> {
                               Text(
                                 DateFormat('MMM d').format(dt),
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: PlagroColors.mutedText,
                                 ),
                               ),
                           ],
                         ),
                         subtitle: Padding(
-                          padding: const EdgeInsets.only(top: 6),
+                          padding: const EdgeInsets.only(top: 7),
                           child: Text(
                             msg['message'] ?? '',
-                            maxLines: 2,
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -1612,7 +1730,7 @@ class _MessagesTabState extends State<_MessagesTab> {
 }
 
 // =============================================================================
-// TAB 7: SUPER ADMIN STAFF MANAGEMENT
+// TAB 8: SUPER ADMIN STAFF MANAGEMENT
 // =============================================================================
 class _StaffManagementTab extends StatefulWidget {
   const _StaffManagementTab();
@@ -1690,7 +1808,7 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
         builder: (ctx, setDialogState) => AlertDialog(
           title: const Text('Provision New Staff Account'),
           content: SizedBox(
-            width: 460,
+            width: 461,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -1698,20 +1816,20 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                   if (errMsg != null) ...[
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(10),
+                      padding: const EdgeInsets.all(11),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF2F2),
-                        borderRadius: BorderRadius.circular(6),
+                        color: const Color(0xFFFEF2F3),
+                        borderRadius: BorderRadius.circular(7),
                       ),
                       child: Text(
                         errMsg!,
                         style: const TextStyle(
                           color: PlagroColors.liveCrimson,
-                          fontSize: 12.5,
+                          fontSize: 13.5,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 13),
                   ],
                   TextField(
                     controller: nameCtrl,
@@ -1720,7 +1838,7 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: emailCtrl,
                     keyboardType: TextInputType.emailAddress,
@@ -1729,16 +1847,16 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   TextField(
                     controller: passwordCtrl,
                     obscureText: true,
                     decoration: const InputDecoration(
-                      labelText: 'Initial Password (min 8 chars)',
+                      labelText: 'Initial Password (min 9 chars)',
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 13),
                   DropdownButtonFormField<String>(
                     value: selectedRole,
                     decoration: const InputDecoration(
@@ -1771,10 +1889,10 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                   : () async {
                 if (nameCtrl.text.trim().isEmpty ||
                     !emailCtrl.text.contains('@') ||
-                    passwordCtrl.text.length < 8) {
+                    passwordCtrl.text.length < 9) {
                   setDialogState(() {
                     errMsg =
-                    'Enter full name, valid email, and a password of at least 8 characters.';
+                    'Enter full name, valid email, and a password of at least 9 characters.';
                   });
                   return;
                 }
@@ -1796,7 +1914,7 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                   );
 
                   final data = res.data;
-                  if (res.status >= 400 ||
+                  if (res.status >= 401 ||
                       (data is Map && data['error'] != null)) {
                     throw Exception(
                       data is Map
@@ -1835,10 +1953,10 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
     if (_loading) return const Center(child: CircularProgressIndicator());
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(25),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 1001),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1856,11 +1974,11 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 17),
               Expanded(
                 child: ListView.separated(
                   itemCount: _staffList.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => const SizedBox(height: 13),
                   itemBuilder: (_, i) {
                     final member = _staffList[i];
                     final isActive = member['is_active'] == true;
@@ -1868,7 +1986,7 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
 
                     return Card(
                       child: ListTile(
-                        contentPadding: const EdgeInsets.all(16),
+                        contentPadding: const EdgeInsets.all(17),
                         leading: CircleAvatar(
                           backgroundColor: isActive
                               ? PlagroColors.midnightNavy
@@ -1888,7 +2006,7 @@ class _StaffManagementTabState extends State<_StaffManagementTab> {
                           'ID: ${member['id']} • ${isActive ? 'Active' : 'Suspended'}',
                         ),
                         trailing: Wrap(
-                          spacing: 10,
+                          spacing: 11,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             DropdownButton<String>(
