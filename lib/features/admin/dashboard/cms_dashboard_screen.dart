@@ -1003,26 +1003,60 @@ class _MemoriesTabState extends State<_MemoriesTab> {
                     ),
                     const SizedBox(height: 12),
                     if (mediaType == 'photo') ...[
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: const BorderSide(color: PlagroColors.midnightNavy),
-                        ),
-                        onPressed: uploadingPhotos ? null : pickPhotos,
-                        icon: uploadingPhotos
-                            ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                            : const Icon(Icons.add_photo_alternate_outlined),
-                        label: Text(
-                          uploadingPhotos
-                              ? 'UPLOADING PHOTOS...'
-                              : photoUrls.isEmpty
-                              ? 'SELECT EVENT PHOTOS (MULTIPLE ALLOWED)'
-                              : 'ADD MORE PHOTOS (${photoUrls.length} SELECTED)',
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: InputDecorator(
+                              decoration: const InputDecoration(
+                                labelText: 'Event Photos (JPG/PNG/WebP)',
+                                border: OutlineInputBorder(),
+                              ),
+                              child: Text(
+                                photoUrls.isEmpty
+                                    ? 'Select one or multiple photos'
+                                    : '${photoUrls.length} photo(s) selected',
+                                style: TextStyle(
+                                  color: photoUrls.isEmpty
+                                      ? PlagroColors.mutedText
+                                      : PlagroColors.charcoalText,
+                                  fontWeight: photoUrls.isEmpty
+                                      ? FontWeight.normal
+                                      : FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          SizedBox(
+                            height: 56,
+                            child: ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: PlagroColors.midnightNavy,
+                                foregroundColor: PlagroColors.royalGold,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                ),
+                              ),
+                              onPressed: uploadingPhotos ? null : pickPhotos,
+                              icon: uploadingPhotos
+                                  ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: PlagroColors.royalGold,
+                                ),
+                              )
+                                  : const Icon(
+                                Icons.cloud_upload_outlined,
+                                size: 20,
+                              ),
+                              label: Text(
+                                uploadingPhotos ? 'UPLOADING...' : 'UPLOAD',
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       if (photoUrls.isNotEmpty) ...[
                         const SizedBox(height: 12),
